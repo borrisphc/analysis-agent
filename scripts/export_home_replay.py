@@ -4,7 +4,7 @@
 
 輸入:demo_records/C/hitl_main/ 的兩份紀錄(進版控,任何機器都能跑)
     python -m scripts.export_home_replay
-輸出:shells/web/src/data/home_replay.json
+輸出:shells/web/src/data/home_replay.json。箭頭要用 Node 22.18 以上執行前端的 loop.ts
 
 排名表:
   * 同一站只取兩次比較中差異最大的一項(跟 Agent 收斂候選的規則相同),依差異由大到小排。
@@ -16,11 +16,16 @@
       flat   其餘候選
       none   通過前兩項檢查,但不在 Agent 的候選清單裡
   * 標示結果必須跟 Agent 當次的候選清單與結論一致,不一致就中止。
+
+時序圖:
+  * arrows  這次執行的每一個箭頭。規則是即時分析用的那一份(shells/web/src/loop.ts),兩頁的箭頭才會一樣。
+  * caught  Reviewer 退回候選時點名的那幾名;主頁等退回的箭頭出現,才把它判定為雜訊。
 """
 from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -29,6 +34,7 @@ sys.path.insert(0, str(ROOT))
 from orchestrator import record as rec   # noqa: E402
 
 OUT = ROOT / "shells" / "web" / "src" / "data" / "home_replay.json"
+LOOP = ROOT / "shells" / "web" / "src" / "loop.ts"
 # (紀錄, 顯示到第幾名)。第二組的方向翻轉排在第 8 名,所以多列一項
 SOURCES = [("C/hitl_main/s01_r1.md", 7), ("C/hitl_main/s06_r1.md", 8)]
 
@@ -101,6 +107,7 @@ def dataset(source: str, n_rows: int) -> dict:
     if {r["column"] for r in rows if "loss" in r} != set(candidates):
         raise ValueError(f"{source}: 排名表的候選跟 Agent 的候選清單不一致")
     by = {r["verdict"]: r for r in rows}
+    rejected = " ".join(p["comment"] for tool, p in calls if tool == "reviewing" and not p["pass"])
     return {
         "source": source,
         "seconds": round(sum(json.loads(e.text)["seconds"] for e in entries if e.kind == rec.DELIVERY)),
@@ -109,6 +116,7 @@ def dataset(source: str, n_rows: int) -> dict:
         "limit": f"{float(re.search(r'不得高於 ([0-9.]+)', conclusion).group(1)):.1f}",
         "loss": f"{by['pick']['loss']:.2f}",
         "rows": rows,
+        "caught": [r["rank"] for r in rows if r["verdict"] == "noise" and f"{r['column']} 的" in rejected],
     }
 
 
@@ -116,8 +124,27 @@ def build() -> list[dict]:
     return [dataset(source, n) for source, n in SOURCES]
 
 
+_ARROWS = """
+import { readFileSync } from "node:fs";
+const loop = await import(process.argv[1]);
+const records = JSON.parse(readFileSync(0, "utf8"));
+console.log(JSON.stringify(records.map((r) => loop.toRows(loop.toSteps(loop.eventsFromRecord(r)))
+  .map(({ action, from, to, tone, tools }) => ({ action, from, to, tone, ...(tools ? { returned: true } : {}) })))));
+"""
+
+
+def arrows() -> list[list[dict]]:
+    """每一份紀錄的箭頭,順序同 SOURCES。"""
+    records = [{"entries": [{"index": e.index, "kind": e.kind, "text": e.text, "tool": e.tool}
+                            for e in rec.parse((ROOT / "demo_records" / source).read_text(encoding="utf-8")).entries]}
+               for source, _ in SOURCES]
+    out = subprocess.run(["node", "--input-type=module", "-e", _ARROWS, LOOP.as_uri()],
+                         input=json.dumps(records, ensure_ascii=False), capture_output=True, encoding="utf-8", check=True)
+    return json.loads(out.stdout)
+
+
 if __name__ == "__main__":
-    data = build()
+    data = [{**d, "arrows": a} for d, a in zip(build(), arrows())]
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     for d in data:
         print(d["source"], "建議第", d["pick"], "名", d["limit"], d["loss"] + "%", f"{d['seconds']} 秒",

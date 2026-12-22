@@ -151,6 +151,14 @@ export function toRows(steps: Step[]): Row[] {
 /** 可以展開看內容的行:呼叫了哪些工具、審核的意見,或護欄的回覆。 */
 export const hasDetail = (r: Row) => !!r.tools?.length || !!r.comment;
 
+/** 金鑰存好或清掉時,即時分析要做什麼。
+ *  ask 開新對話、切到能跑的模式,可以直接提問(正在看重播也一樣);replay 回到重播;keep 不動自己的對話。 */
+export function onKeyChange(s: { hasKey: boolean; replaying: boolean; running: boolean; talked: boolean }): "ask" | "replay" | "keep" {
+  if (s.talked || (s.running && !s.replaying)) return "keep";
+  if (s.hasKey) return "ask";
+  return s.replaying ? "keep" : "replay";
+}
+
 export const isWaiting = (steps: Step[]) => steps[steps.length - 1]?.action === "wait";
 
 export function reviewCounts(steps: Step[]) {

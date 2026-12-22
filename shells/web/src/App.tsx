@@ -47,7 +47,7 @@ export default function App() {
     document.title = TITLE[route.lang];
   }, [route.lang]);
 
-  // 技術說明的重播:切到即時分析播放
+  // 主頁與技術說明的重播:切到即時分析播放
   const playReplay = useCallback((id: string) => {
     setRequest((last) => ({ id, nonce: (last?.nonce ?? 0) + 1 }));
     go(LIVE_PATH[route.lang]);
@@ -61,7 +61,7 @@ export default function App() {
 
   return (
     <>
-      {page === "home" && <Home lang={lang} go={go} />}
+      {page === "home" && <Home lang={lang} go={go} onPlayReplay={playReplay} />}
 
       {liveOpened && (
         <Suspense fallback={page === "live" ? <Loading /> : null}>

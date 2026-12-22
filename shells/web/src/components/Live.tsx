@@ -8,13 +8,14 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ask, getCapacity, newConversation, readDemoRecord, resetAll, switchMode } from "../api";
 import CARDS from "../data/live_cards.json";
-import { STATIONS, eventsFromRecord, hasDetail, isWaiting, reviewCounts, toRows, toSteps,
+import { eventsFromRecord, hasDetail, isWaiting, onKeyChange, reviewCounts, toRows, toSteps,
          type Row, type Said, type Step } from "../loop";
 import { MODES, modeInfo, needsRerank, type Mode } from "../modes";
 import { DOCS_PATH, HOME_PATH, LIVE_PATH, type Lang } from "../route";
 import type { Capacity, Credentials, RecordDetail, StreamEvent } from "../types";
 import Link from "./Link";
-import { ACTION_NAMES, Icon as StationIcon, stationName, type IconName } from "./stations";
+import Sequence from "./Sequence";
+import { ACTION_NAMES, Icon as StationIcon, type IconName } from "./stations";
 import "../live.css";
 
 /** 技術說明按下的重播:切到這一頁播放。nonce 讓同一份可以連按兩次。 */
@@ -28,6 +29,7 @@ interface Words {
   reviews: (total: number) => string; rejected: (n: number) => string; accepted: (n: number) => string; forced: (n: number) => string;
   comma: string; problem: Record<"incomplete" | "error" | "annotation", string>;
   tool: Record<string, string>;
+  next: string; nextNote: string; enterKey: string;
 }
 const T: Record<Lang, Words> = {
   zh: {
@@ -45,6 +47,7 @@ const T: Record<Lang, Words> = {
       evaluate_threshold: "套一個門檻，看各產線被攔掉多少",
       time_profile: "依生產順序，看參數隨時間的變化",
     },
+    next: "查看技術說明", nextNote: "Agent 架構、RAG、效能評估", enterKey: "輸入 API 金鑰",
   },
   en: {
     brand: "Process-Anomaly Root-Cause Analysis Agent", docs: "Technical notes", live: "Live analysis",
@@ -63,49 +66,13 @@ const T: Record<Lang, Words> = {
       evaluate_threshold: "Apply a limit, see the share cut per line",
       time_profile: "Show change over production order",
     },
+    next: "View technical notes", nextNote: "Agent architecture, RAG, evaluation", enterKey: "Enter API key",
   },
 };
 
 const Icon = ({ name }: { name: IconName }) => <StationIcon name={name} className="lv-icon" />;
 
 // ── 時序圖 ──────────────────────────────────────────────────────────
-
-const center = (station: number) => ((station + 0.5) / STATIONS.length) * 100;
-
-function Sequence({ rows, current, lang, selected, onSelect }: {
-  rows: Row[]; current: Step | undefined; lang: Lang; selected: number; onSelect: (i: number) => void;
-}) {
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight; }, [rows.length]);
-  return (
-    <>
-      <div className="lv-lanes">
-        {STATIONS.map((s) => (
-          <span key={s} className={current?.to === s ? `cur ${current.tone}` : ""}><Icon name={s} />{stationName(s, lang)}</span>
-        ))}
-      </div>
-      <div className="lv-rows" ref={box}>
-        {rows.map((r, i) => {
-          const a = STATIONS.indexOf(r.from), b = STATIONS.indexOf(r.to);
-          const label = <>{ACTION_NAMES[lang][r.action]}{!!r.tools?.length && <span className="times">×{r.tools.length}</span>}</>;
-          return (
-            <div key={i} className={`lv-row ${r.tone} ${a === b ? "self" : ""} ${i === rows.length - 1 ? "last" : ""}`}>
-              {a !== b && (
-                <i className={`${b > a ? "right" : "left"} ${r.returned ? "both" : ""}`}
-                   style={{ left: `calc(${center(Math.min(a, b))}% + 4px)`, width: `calc(${(Math.abs(b - a) / STATIONS.length) * 100}% - 8px)` }} />
-              )}
-              <span className={`label ${a + b < 2 ? "first" : ""}`} style={a === b && b === STATIONS.length - 1 ? { right: 6, transform: "none" } : { left: `${(center(a) + center(b)) / 2}%` }}>
-                {hasDetail(r)
-                  ? <button type="button" aria-pressed={selected === i} onClick={() => onSelect(i)}>{label}</button>
-                  : label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </>
-  );
-}
 
 /** 時序圖下方:只顯示一項,用了哪些工具、審核的意見,或護欄的回覆。 */
 function Detail({ row, t, lang }: { row: Row; t: Words; lang: Lang }) {
@@ -188,14 +155,20 @@ export default function Live({ lang, go, hidden, credentials, onOpenSettings, re
     for (const c of CARDS) void load(c.id).catch(() => {});        // 先載好,按下去就能播
   }, [load]);
 
-  // 設定好金鑰就切到能跑的模式;清掉金鑰就回到重播。進行中的不動
   const started = !!replay || live.length > 0;
-  useEffect(() => {
-    if (started || running || !capacity) return;
-    if (!credentials) { setSource("replay"); return; }
+
+  /** 切到這個環境能跑的模式,可以直接提問 */
+  function askable() {
     const next: Mode = rerankOff ? "naive" : "crag";
     switchMode(next);
     setSource(next);
+  }
+
+  useEffect(() => {
+    if (!capacity) return;
+    const next = onKeyChange({ hasKey: !!credentials, replaying: !!replay, running, talked: live.length > 0 });
+    if (next === "replay") setSource("replay");
+    if (next === "ask") { if (replay) clear(); askable(); }
   }, [credentials, capacity]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const all = useMemo(() => (replay ? toSteps(replay.events) : toSteps(live, source !== "replay" && source !== "crag")),
@@ -294,10 +267,15 @@ export default function Live({ lang, go, hidden, credentials, onOpenSettings, re
   }, [counting, pos]);
   useEffect(() => { if (left === 0) submit(); }, [left]);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  function fresh() {
+  function clear() {
     turn.current += 1;
     newConversation();
     setReplay(null); setLive([]); setPos(0); setRunning(false); setText(""); setCard(null);
+  }
+
+  function fresh() {
+    clear();
+    if (replay && credentials) askable();      // 有金鑰的人看完重播,新的對話就是要自己問
   }
 
   function choose(i: number) { setCard(i); setText(CARDS[i].question); }
@@ -361,7 +339,8 @@ export default function Live({ lang, go, hidden, credentials, onOpenSettings, re
         <div className="lv-title talk"><Icon name="chat" />{t.chat}{t.chatNote && <small>{t.chatNote}</small>}</div>
 
         <section className="lv-loop" aria-label="Agent Loop">
-          <Sequence rows={rows} current={current} lang={lang} selected={selected ?? newest} onSelect={setSelected} />
+          <Sequence rows={rows} current={current} lang={lang} selected={selected ?? newest}
+                    onSelect={setSelected} canOpen={hasDetail} />
           <div className={`lv-dock ${shown ? "" : "empty"}`}>{shown && <Detail row={shown} t={t} lang={lang} />}</div>
           <div className="lv-reviews">
             {rejected + accepted + forced > 0 && <>
@@ -400,6 +379,11 @@ export default function Live({ lang, go, hidden, credentials, onOpenSettings, re
             {ended && <button type="button" className="fresh" onClick={fresh}>{t.fresh}</button>}
             <button className={`send ${ready ? "ready" : ""}`} disabled={!ready}>{ready && <Icon name="tap" />}{left ? t.count(left) : t.send}</button>
           </form>
+          <div className={`lv-next ${ended && replay ? "hot" : ""} ${credentials ? "only" : ""}`}>
+            <Link to={DOCS_PATH[lang]} go={go}>{t.next}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+            {ended && replay && !credentials && <button type="button" onClick={onOpenSettings}>{t.enterKey}</button>}
+            <small>{t.nextNote}</small>
+          </div>
         </section>
       </main>
     </div>

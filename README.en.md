@@ -6,7 +6,7 @@
 
 **Data science builds the checks, the Agent runs them, R&D confirms.**
 
-![Home page: the Agent has finished its analysis, pending R&D decision](assets/home.en.png)
+![Home page: the Agent run on the left, the analysis report on the right](assets/home.en.png)
 
 Built with LangGraph, RAG (FAISS, Cross-Encoder), FastAPI, React, Docker and AWS Lambda. All data is simulated.
 

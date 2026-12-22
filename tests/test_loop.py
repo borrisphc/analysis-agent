@@ -142,3 +142,31 @@ def test_每個工具都有中英文用途():
     source = (ROOT / "shells" / "web" / "src" / "components" / "Live.tsx").read_text(encoding="utf-8")
     for name in (spec["name"] for spec in TOOL_SPECS):
         assert len(re.findall(rf"\b{name}: \"", source)) == 2, name
+
+
+def test_主頁的箭頭跟即時分析重播同一份紀錄時一樣():
+    from scripts import export_home_replay as hr
+    saved = json.loads(hr.OUT.read_text(encoding="utf-8"))
+    assert [d["arrows"] for d in saved] == hr.arrows()
+    first, second = ([a["action"] for a in d["arrows"]] for d in saved)
+    assert first.count("reject_candidates") == 1 and "reject_candidates" not in second
+    for actions in (first, second):
+        assert actions[0] == "search" and actions[-1] == "answer"
+        assert actions.count("call") == 2                                   # 主頁靠這兩次決定報告填哪一段
+        assert actions.index("wait") < [i for i, a in enumerate(actions) if a == "call"][1]
+
+
+def test_存好金鑰_看完重播也能直接提問_自己的對話不動():
+    states = {"剛打開": (False, False, False), "重播中": (True, True, False), "重播播完": (True, False, False),
+              "自己的分析進行中": (False, True, True), "自己的分析做完": (False, False, True)}
+    cases = [{"hasKey": key, "replaying": r, "running": n, "talked": t}
+             for key in (True, False) for r, n, t in states.values()]
+    script = "const l = await import(process.argv[1]); console.log(JSON.stringify(JSON.parse(process.argv[2]).map(l.onKeyChange)))"
+    out = subprocess.run(["node", "--input-type=module", "-e", script, LOOP.as_uri(), json.dumps(cases)],
+                         capture_output=True, encoding="utf-8")
+    assert out.returncode == 0, out.stderr
+    got = json.loads(out.stdout)
+    assert dict(zip(states, got[:5])) == {"剛打開": "ask", "重播中": "ask", "重播播完": "ask",
+                                          "自己的分析進行中": "keep", "自己的分析做完": "keep"}
+    assert dict(zip(states, got[5:])) == {"剛打開": "replay", "重播中": "keep", "重播播完": "keep",
+                                          "自己的分析進行中": "keep", "自己的分析做完": "keep"}

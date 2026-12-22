@@ -1,0 +1,43 @@
+/* 時序圖。主頁與即時分析共用,顏色由外層的 .hm / .lv 給:藍=正常,橘=退回,深色=輪到人 */
+.lv-icon { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lv-lanes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex: none; background: var(--pale); border-bottom: 1px solid var(--rule); }
+.lv-lanes span { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; font-size: 15px; font-weight: 700; color: var(--dim); transition: background .3s, color .3s; }
+.lv-lanes svg { width: 22px; height: 22px; }
+.lv-lanes .cur { background: var(--good); color: #fff; }
+.lv-lanes .cur.no { background: var(--no-fill); }
+.lv-lanes .cur.human { background: var(--dark); }
+.lv-rows {
+  flex: 1; min-height: 0; overflow: auto; --line: linear-gradient(#DDE2E9, #DDE2E9);
+  background:
+    var(--line) 7.143% 0 / 1.25px 100% no-repeat, var(--line) 21.429% 0 / 1.25px 100% no-repeat,
+    var(--line) 35.714% 0 / 1.25px 100% no-repeat, var(--line) 50% 0 / 1.25px 100% no-repeat,
+    var(--line) 64.286% 0 / 1.25px 100% no-repeat, var(--line) 78.571% 0 / 1.25px 100% no-repeat,
+    var(--line) 92.857% 0 / 1.25px 100% no-repeat;
+}
+.lv-rows::after { content: ""; display: block; height: 10px; }
+.lv-row { position: relative; height: 33px; --edge: var(--good); --ink: var(--good); }
+.lv-row.no { --edge: var(--no-fill); --ink: var(--no); }
+.lv-row.human { --edge: var(--dark); --ink: var(--dark); }
+.lv-row.last { background: rgba(31, 111, 209, .09); }
+.lv-row.no.last { background: rgba(232, 100, 30, .13); }
+.lv-row.human.last { background: rgba(31, 41, 55, .08); }
+.lv-row i { position: absolute; bottom: 6px; z-index: 2; height: 0; border-top: 2.5px solid var(--edge); animation: lv-grow .45s ease-out; }
+.lv-row i.right { transform-origin: left; }
+.lv-row i.left { transform-origin: right; }
+.lv-row i::after, .lv-row i.both::before { content: ""; position: absolute; top: -6.5px; width: 9px; height: 9px; border: solid var(--edge); border-width: 2.5px 2.5px 0 0; box-sizing: border-box; }
+.lv-row i.right::after { right: 1px; transform: rotate(45deg); }
+.lv-row i.left::after, .lv-row i.both::before { left: 1px; transform: rotate(-135deg); }
+@keyframes lv-grow { from { transform: scaleX(0); } }
+.lv-row .label { position: absolute; top: 1px; z-index: 1; transform: translateX(-50%); padding: 0 6px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 18px; white-space: nowrap; }
+.lv-row.self .label { top: 5px; border: 2px solid currentColor; border-radius: 5px; line-height: 1.25; }
+.lv-row button { border: 0; background: none; padding: 0; font-weight: 700; }
+.lv-row button::after { content: "▸"; margin-left: 4px; font-size: .85em; }
+.lv-row button[aria-pressed="true"]::after { content: "▾"; }
+.lv-row button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lv-row .times { margin-left: 4px; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 980px) {
+  .lv-lanes span { font-size: 10.5px; }
+  .lv-row .label { padding: 0 2px; font-size: 11.5px; }
+  .lv-row .label.first { left: 2px !important; transform: none; }
+}

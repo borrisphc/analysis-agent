@@ -6,7 +6,7 @@
 
 **資料科學建立檢查，Agent 執行，R&D 決定是否採納。**
 
-![主頁：Agent 完成分析，待 R&D 決定](assets/home.png)
+![主頁：左側為 Agent 執行過程，右側為分析報告](assets/home.png)
 
 使用技術：LangGraph、RAG（FAISS、Cross-Encoder）、FastAPI、React、Docker、AWS Lambda。資料皆為模擬資料。
 

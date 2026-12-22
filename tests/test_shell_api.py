@@ -590,10 +590,12 @@ def test_主頁重播跟逐字紀錄一致_而且跟Agent的結論一致():
     from pathlib import Path
     from scripts import export_home_replay as hr
     data = hr.build()
-    assert data == json.loads(hr.OUT.read_text(encoding="utf-8"))
+    saved = json.loads(hr.OUT.read_text(encoding="utf-8"))      # 箭頭要用 Node 算,在 test_loop.py 比
+    assert data == [{k: v for k, v in d.items() if k != "arrows"} for d in saved]
     first, second = data
     assert [r["verdict"] for r in first["rows"]] == ["noise", "cost", "noise", "pick", "flat", "noise", "flip"]
     assert [r["verdict"] for r in second["rows"]] == ["noise", "noise", "noise", "cost", "flat", "pick", "none", "flip"]
+    assert (first["caught"], second["caught"]) == ([1], [])      # 第一組:排第一的雜訊是 Reviewer 退回的
     assert (first["pick"], first["limit"], first["loss"]) == (4, "48.2", "0.33")
     assert (second["pick"], second["limit"], second["loss"]) == (6, "60.4", "0.37")
     assert all(90 <= d["seconds"] <= 150 for d in data)      # 主頁寫「實際約 2 分鐘」

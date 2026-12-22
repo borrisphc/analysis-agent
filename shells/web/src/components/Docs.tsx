@@ -4,7 +4,7 @@
 // 數字全部來自 data/docs_numbers.json(scripts/export_docs_numbers.py 從評估紀錄算出來),不在這裡寫死。
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import numbers from "../data/docs_numbers.json";
-import { ABOUT_ME, DOCKER_HUB } from "../links";
+import { ABOUT_ME, DOCKER_HUB, GITHUB } from "../links";
 import { STATIONS, type Action } from "../loop";
 import { DOCS_PATH, HOME_PATH, LIVE_PATH, type Lang } from "../route";
 import Link from "./Link";
@@ -389,6 +389,7 @@ export default function Docs({ lang, go, onPlayReplay }: {
         <Link to={LIVE_PATH[lang]} go={go}>{t.live}</Link>
         <a href={ABOUT_ME} target="_blank" rel="noopener">About me ↗</a>
         <a href={DOCKER_HUB} target="_blank" rel="noopener">Docker Image ↗</a>
+        <a href={GITHUB} target="_blank" rel="noopener">GitHub ↗</a>
         <button type="button" lang={other === "en" ? "en" : "zh-Hant"} onClick={() => go(DOCS_PATH[other])}>{t.other}</button>
       </header>
 

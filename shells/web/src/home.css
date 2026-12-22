@@ -1,10 +1,9 @@
 /* 主頁。所有規則都在 .hm 底下,不影響技術說明與即時分析;顏色規則沿用簡報:藍=通過,橘=沒通過,深色=人決定 */
 .hm {
   --good: #1F6FD1; --soft: #E8F0FB; --no: #C24A0E; --no-fill: #E8641E;
-  --dim: #5F6977; --rule: #D0D5DD; --dark: #1F2937; --mute: #9AA5B4;
-  --side: 290px; --gap: 16px;
+  --dim: #5F6977; --rule: #D0D5DD; --dark: #1F2937; --mute: #9AA5B4; --pale: #F2F4F7;
   min-height: 100%; display: flex; flex-direction: column; background: #fff; color: var(--dark);
-  font: 17px/1.45 Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font: 16px/1.45 Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 .hm a { color: var(--good); text-decoration: none; }
 .hm a:hover { text-decoration: underline; }
@@ -18,67 +17,65 @@
 .hm-lang { border: 1px solid var(--rule); background: none; border-radius: 5px; padding: 1px 10px; font-size: 13px; white-space: nowrap; }
 
 .hm main {
-  flex: 1; width: 100%; max-width: 1380px; margin: 0 auto; padding: 12px 28px 10px;
-  display: grid; grid-template-columns: minmax(0, 1fr) var(--side); column-gap: var(--gap);
-  grid-template-rows: auto auto auto auto auto 1fr; align-items: start;
+  flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 10px 32px 8px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; grid-template-rows: auto minmax(0, 1fr) auto;
 }
-.hm-lead, .hm-groups, .hm-steps, .hm-foot { grid-column: 1 / -1; }
-
-.hm-lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 30px; align-items: center; margin-bottom: 8px; }
-.hm-lead h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.25; }
-.hm-lead p { margin: 0; font-size: 17.5px; color: var(--dim); }
+.hm-lead, .hm-foot { grid-column: 1 / -1; }
+.hm-lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 30px; align-items: center; margin-bottom: 14px; }
+.hm-lead h1 { margin: 0 0 4px; font-size: 27px; line-height: 1.25; }
+.hm-lead p { margin: 0; font-size: 16.5px; color: var(--dim); }
 .hm-control { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 14px; color: var(--dim); }
-.hm-play { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 140px; height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--good); color: #fff; font-weight: 700; font-size: 17px; }
+.hm-play { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 140px; height: 40px; padding: 0 16px; border: 1.5px solid var(--good); border-radius: 6px; background: var(--good); color: #fff; font-weight: 700; font-size: 17px; }
 .hm-play svg { width: 21px; height: 21px; fill: currentColor; }
+/* 播完之後,主要的按鈕只留「查看 Agent 執行過程」 */
+.hm.done .hm-play { background: #fff; color: var(--good); }
 
-/* 步驟框的寬度對齊它負責的欄位:前三格分別對到差異、波動、代價與趨勢 */
-.hm-groups { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); column-gap: var(--gap); font-size: 15px; font-weight: 700; padding-bottom: 4px; }
-.hm-groups span { display: flex; align-items: center; gap: 6px; }
-.hm-groups span::before, .hm-groups span::after { content: ""; flex: 1; border-top: 2px solid currentColor; opacity: .45; }
-.hm-groups .agent { color: var(--good); }
-.hm-steps {
-  --agent: calc(100% - var(--side) - var(--gap));
-  display: grid; column-gap: var(--gap); margin: 0; padding: 0; list-style: none;
-  grid-template-columns: calc(var(--agent) * .335 - var(--gap)) calc(var(--agent) * .2 - var(--gap)) calc(var(--agent) * .465) var(--side);
+/* ── Agent 執行 ─────────────────────────────────────────── */
+.hm-loop { display: flex; flex-direction: column; min-width: 0; min-height: 540px; border: 2px solid var(--good); border-radius: 8px; overflow: hidden; cursor: pointer; }
+.hm-loop h2 { flex: none; display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px; background: var(--good); color: #fff; font-size: 17px; }
+.hm-loop h2 small { padding: 0 9px; border: 1px solid currentColor; border-radius: 99px; font-size: 13px; font-weight: 400; }
+/* 高度固定由外框給,箭頭變多只在裡面捲動,按鈕才不會被擠出畫面 */
+.hm .lv-rows { flex: 1 1 0px; height: 0; padding-top: 5px; scrollbar-width: none; }
+.hm .lv-row { height: 28px; }
+.hm-watch { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; padding: 10px 14px; background: var(--soft); transition: padding .5s; }
+.hm-watch button { display: inline-flex; align-items: center; gap: 9px; padding: 9px 20px; border: 0; border-radius: 7px; background: var(--good); color: #fff; font-size: 18px; font-weight: 700; white-space: nowrap; transition: font-size .5s, padding .5s; }
+.hm-watch svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.hm-watch small { font-size: 15px; }
+.hm.done .hm-loop, .hm.done .hm-watch button { animation: hm-glow 1.6s ease-in-out infinite; }
+.hm.done .hm-watch { padding: 14px; }
+.hm.done .hm-watch button { padding: 13px 26px; font-size: 23px; }
+.hm.done .hm-watch svg { animation: hm-nudge 1.1s ease-in-out infinite; }
+@keyframes hm-glow {
+  0%, 100% { box-shadow: 0 0 0 3px #8FBDF5, 0 0 14px 4px rgba(60, 135, 230, .4); }
+  50% { box-shadow: 0 0 0 6px #BFDBFE, 0 0 46px 16px rgba(60, 135, 230, .75); }
 }
-.hm-steps li {
-  position: relative; min-height: 88px; padding: 6px 10px; border: 1.5px solid var(--rule); border-radius: 5px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  color: var(--dim); transition: background .4s, color .4s, border-color .4s;
-}
-.hm-steps b { font-size: 18px; line-height: 1.25; }
-.hm-steps small { font-size: 13.5px; line-height: 1.3; }
-.hm-steps li:not(.rd)::after { content: ""; position: absolute; right: -14px; top: 50%; width: 8px; height: 8px; border: solid var(--mute); border-width: 2.5px 2.5px 0 0; transform: translateY(-50%) rotate(45deg); }
-.hm-steps li.done { border-color: var(--good); color: var(--dark); }
+@keyframes hm-nudge { 50% { transform: translateX(6px); } }
+
+/* ── 分析報告 ───────────────────────────────────────────── */
+.hm-report { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.hm-steps { display: grid; grid-template-columns: .8fr 1.2fr 1.45fr .9fr; column-gap: 12px; margin: 0; padding: 0; list-style: none; }
+.hm-steps li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 3px 4px; border: 1.5px solid var(--rule); border-radius: 5px; color: var(--dim); font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; transition: background .4s, color .4s, border-color .4s; }
+.hm-steps li:not(.rd)::after { content: ""; position: absolute; right: -10px; top: 50%; width: 6px; height: 6px; border: solid var(--mute); border-width: 2.5px 2.5px 0 0; transform: translateY(-50%) rotate(45deg); }
+.hm-steps li.past { border-color: var(--good); color: var(--dark); }
 .hm-steps li.now { border-color: var(--good); background: var(--good); color: #fff; }
-.hm-steps li.rd { border-radius: 5px 5px 0 0; }
 .hm-steps li.rd.now { border-color: var(--dark); background: var(--dark); }
-.hm-art { width: 74px; height: 35px; margin-bottom: 2px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.hm-art .m0 { stroke: var(--mute); stroke-width: 1.6; }
-.hm-art .dash { stroke-dasharray: 5 4; }
-.hm-art .m1 { stroke: var(--mute); }
-.hm-art .m2 { stroke: var(--good); }
-.hm-art .m3 { stroke: var(--no-fill); }
-.hm .now .m0, .hm .now .m1 { stroke: #ffffffa6; }
-.hm .now .m2 { stroke: #fff; }
-.hm .now .m3 { stroke: #FFC9A8; }
 
-.hm-table { grid-column: 1; margin-top: 10px; border: 1px solid var(--rule); }
-.hm table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums; }
+.hm-table { border: 1px solid var(--rule); }
+.hm table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15.5px; font-variant-numeric: tabular-nums; }
 .hm th, .hm td { text-align: center; }
-.hm thead th { position: static; padding: 6px 8px; border: 0; background: #F2F4F7; font-size: 15px; font-weight: 700; line-height: 1.25; white-space: normal; transition: background .4s, color .4s; }
-.hm tbody td { height: 36px; padding: 0 8px; border: 0; border-top: 1px solid var(--rule); transition: background .4s, color .4s; }
+.hm thead th { position: static; padding: 5px 3px; border: 0; background: #F2F4F7; font-size: 13px; word-break: keep-all; text-wrap: balance; font-weight: 700; line-height: 1.2; white-space: normal; transition: background .4s, color .4s; }
+.hm tbody td { height: 35px; padding: 0 3px; line-height: 1.15; white-space: normal; border: 0; border-top: 1px solid var(--rule); transition: background .4s, color .4s; }
 .hm tbody tr:hover { background: none; }
-.hm .c0 { width: 6.5%; } .hm .c1, .hm .c2 { width: 13.5%; } .hm .c3 { width: 20%; }
-.hm .c4 { width: 14%; } .hm .c5 { width: 17%; } .hm .c6 { width: 15.5%; }
+.hm .c0 { width: 7%; } .hm .c1, .hm .c2 { width: 13%; } .hm .c3 { width: 17%; }
+.hm .c4 { width: 13%; } .hm .c5 { width: 19%; } .hm .c6 { width: 18%; }
 .hm td.c6 { font-weight: 700; }
-.hm:lang(en) td.c6 { font-size: 16px; }
-.hm td > span { display: inline-flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; transition: opacity .4s; }
+.hm:lang(en) td.c6 { font-size: 14px; }
+.hm td > span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; opacity: 0; transition: opacity .4s; }
 .hm td > span.show { opacity: 1; }
 .hm td em { font-style: normal; min-width: 3.2em; }
 .hm thead th.on { background: var(--soft); color: var(--good); }
 .hm tbody tr:not(.out):not(.pick) td.on { background: #F5F9FE; }
-.hm-viz { position: relative; flex: none; width: 82px; height: 15px; }
+.hm-viz { position: relative; flex: none; width: 44px; height: 15px; }
 .hm-viz i { position: absolute; inset: 0 auto 0 0; background: var(--mute); }
 .hm-viz svg { position: absolute; left: 0; top: -5px; width: 100%; height: 25px; overflow: visible; }
 .hm-viz polyline { fill: none; stroke: var(--mute); stroke-width: 3; vector-effect: non-scaling-stroke; }
@@ -96,80 +93,77 @@
 .hm tr.pick polyline { stroke: var(--good); }
 @keyframes hm-hit { 0%, 45% { background: #FAD3BD; } 100% { background: transparent; } }
 
-.hm section h2 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 18px; }
-.hm section ul { margin: 0; padding: 0; list-style: none; }
-.hm-agent { grid-column: 1; margin-top: 10px; padding: 9px 20px 11px; border: 2px solid var(--good); opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; }
+.hm-report section h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 3px; font-size: 17px; }
+.hm-report section ul { margin: 0; padding: 0; list-style: none; }
+.hm-agent { padding: 8px 14px; border: 2px solid var(--good); opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; }
 .hm-agent.show { opacity: 1; transform: none; }
 .hm-agent h2 { color: var(--good); }
-.hm-agent ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 36px; font-size: 18px; }
+.hm-agent ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
 .hm-agent li:first-child { font-weight: 700; }
-.hm-agent strong { font-size: 1.28em; color: var(--good); }
-/* 播到第四步之前先留白框,看得出右邊還在等 */
-.hm-decide { grid-column: 2; grid-row: 4 / 6; align-self: stretch; display: flex; flex-direction: column; padding: 22px; border: 1.5px solid var(--rule); border-top: 0; border-radius: 0 0 5px 5px; transition: background .6s, border-color .6s; }
+.hm-agent strong { font-size: 1.25em; color: var(--good); }
+/* 播到最後一步之前先留白框,看得出還在等 R&D */
+.hm-decide { padding: 9px 16px 11px; border: 1.5px solid var(--rule); border-radius: 5px; transition: background .6s, border-color .6s; }
 .hm-decide > * { visibility: hidden; }
 .hm-decide.show { border-color: var(--dark); background: var(--dark); color: #fff; }
 .hm-decide.show > * { visibility: visible; }
-.hm .hm-decide h2 { font-size: 21px; margin-bottom: 12px; }
-.hm-decide ul { flex: 1; display: grid; }
-.hm-decide li { display: flex; align-items: center; padding: 10px 0; border-top: 1px solid #4B5563; font-size: 22px; line-height: 1.35; }
+.hm-decide ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hm-decide li { padding-left: 10px; border-left: 2px solid #4B5563; line-height: 1.3; }
 
-.hm-foot { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding-top: 10px; font-size: 15px; color: var(--dim); }
+.hm-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding-top: 12px; font-size: 14px; color: var(--dim); }
 .hm-foot > span { margin-right: auto; }
-.hm-foot button { border: 1px solid var(--rule); background: none; border-radius: 5px; padding: 2px 12px; font-size: 15px; color: inherit; }
+.hm-foot button { border: 1px solid var(--rule); background: none; border-radius: 5px; padding: 2px 12px; font-size: 14px; color: inherit; }
 
-/* 較小的投影解析度(1280、1024 寬):字與圖一起縮,仍然一個畫面放得下 */
-@media (max-width: 1400px) {
-  .hm { --side: 260px; }
-  .hm-lead h1 { font-size: 25px; }
-  .hm-lead p { font-size: 16px; }
-  .hm-steps b { font-size: 17px; }
-  .hm table { font-size: 16.5px; }
-  .hm tbody td { height: 32px; padding: 0 5px; }
-  .hm:lang(en) td.c6 { font-size: 14.5px; }
-  .hm-viz { width: 58px; }
-  .hm td > span { gap: 6px; }
-  .hm-decide li { font-size: 20px; }
+/* 較小的筆電與投影解析度 */
+@media (max-width: 1340px) {
+  .hm main { padding: 8px 20px; }
+  .hm-lead h1 { font-size: 24px; }
+  .hm-lead p { font-size: 15.5px; }
+  .hm-steps li { font-size: 13px; }
+  .hm table { font-size: 14.5px; }
+  .hm thead th { font-size: 12.5px; }
+  .hm tbody td { height: 33px; }
+  .hm:lang(en) td.c6 { font-size: 13px; }
+  .hm-viz { width: 34px; }
+  .hm-agent ul, .hm-decide li { font-size: 15px; }
+  .hm .lv-lanes span { font-size: 13.5px; }
+  .hm-loop { min-height: 490px; }
 }
-@media (max-width: 1100px) {
-  .hm { --side: 200px; }
-  .hm-steps b { font-size: 15px; }
-  .hm table { font-size: 14px; }
-  .hm thead th { font-size: 12.5px; padding: 5px 3px; }
-  .hm:lang(en) td.c6 { font-size: 12px; }
-  .hm-viz { width: 40px; }
-  .hm-agent ul { gap: 4px 20px; font-size: 16px; }
-  .hm-decide { padding: 16px; }
-  .hm .hm-decide h2 { font-size: 18px; }
-  .hm-decide li { font-size: 17px; }
+/* 放不下左右兩欄:Agent 在上,報告在下 */
+@media (max-width: 1060px) {
+  .hm main { display: flex; flex-direction: column; padding: 12px 14px; }
+  .hm-loop { flex: none; min-height: 0; margin-bottom: 14px; }
+  .hm .lv-rows { flex: none; height: 250px; }
+  .hm table { font-size: 15px; }
+  .hm-foot { padding-top: 16px; }
+  .hm .lv-lanes span { font-size: 13px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .hm-top { padding: 4px 14px; gap: 12px; }
-  .hm .hm-top a, .hm-groups { display: none; }
-  .hm main { display: block; padding: 14px; }
+  .hm .hm-top a { display: none; }
   .hm-lead { display: block; }
   .hm-lead h1 { font-size: 22px; }
   .hm-lead p { font-size: 16px; }
   .hm-control { flex-direction: row; margin-top: 10px; gap: 12px; }
+  .hm-watch, .hm.done .hm-watch { flex-direction: column; padding: 12px 10px; }
+  .hm.done .hm-watch button { padding: 12px 18px; font-size: 20px; }
+  .hm .lv-lanes span { font-size: 10.5px; }
   .hm-steps { grid-template-columns: 1fr 1fr; gap: 8px; }
   .hm-steps li:not(.rd)::after { display: none; }
-  .hm-steps li.rd { border-radius: 5px; }
-  .hm-steps b { font-size: 15px; }
-  .hm-steps small { font-size: 12px; }
-  .hm thead th { font-size: 11px; padding: 4px 2px; vertical-align: bottom; }
-  .hm tbody td { font-size: 12.5px; line-height: 1.15; height: 42px; padding: 0 2px; }
+  .hm thead th { font-size: 11px; padding: 4px 2px; vertical-align: bottom; word-break: normal; }
+  .hm tbody td { font-size: 12.5px; height: 42px; padding: 0 2px; }
   .hm .c0 { width: 9%; } .hm .c1, .hm .c2 { width: 12.5%; } .hm .c3 { width: 14%; }
   .hm .c4 { width: 14%; } .hm .c5 { width: 15%; } .hm .c6 { width: 23%; }
-  .hm tbody td.c6 { white-space: normal; }
   .hm:lang(en) td.c6 { font-size: 11px; }
   .hm:lang(en) thead th { font-size: 10px; }
   .hm td > span { flex-direction: column; gap: 3px; }
   .hm td em { min-width: 0; }
-  .hm-viz { width: 44px; height: 8px; }
+  .hm-viz { height: 8px; }
   .hm-viz svg { height: 13px; top: -3px; }
   .hm-agent ul { display: block; }
-  .hm-decide { margin-top: 10px; padding: 12px 20px; border-top: 1.5px solid var(--rule); border-radius: 0; }
-  .hm-decide li { font-size: 17px; }
+  .hm-decide ul { display: block; }
+  .hm-decide li { padding: 3px 0 3px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hm *, .hm *::after { transition: none !important; animation: none !important; }
+  .hm.done .hm-loop, .hm.done .hm-watch button { box-shadow: 0 0 0 5px #BFDBFE, 0 0 30px 10px rgba(60, 135, 230, .6); }
 }

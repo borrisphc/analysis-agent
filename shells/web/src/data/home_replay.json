@@ -106,6 +106,97 @@
     "u": 0.2,
     "verdict": "flip"
    }
+  ],
+  "caught": [
+   1
+  ],
+  "arrows": [
+   {
+    "action": "search",
+    "from": "retriever",
+    "to": "crag",
+    "tone": "ok"
+   },
+   {
+    "action": "deliver",
+    "from": "crag",
+    "to": "analyst",
+    "tone": "ok"
+   },
+   {
+    "action": "call",
+    "from": "analyst",
+    "to": "tools",
+    "tone": "ok",
+    "returned": true
+   },
+   {
+    "action": "submit_candidates",
+    "from": "analyst",
+    "to": "reviewer",
+    "tone": "ok"
+   },
+   {
+    "action": "reject_candidates",
+    "from": "reviewer",
+    "to": "analyst",
+    "tone": "no"
+   },
+   {
+    "action": "submit_candidates",
+    "from": "analyst",
+    "to": "reviewer",
+    "tone": "ok"
+   },
+   {
+    "action": "accept_candidates",
+    "from": "reviewer",
+    "to": "user",
+    "tone": "ok"
+   },
+   {
+    "action": "wait",
+    "from": "user",
+    "to": "user",
+    "tone": "human"
+   },
+   {
+    "action": "reply",
+    "from": "user",
+    "to": "analyst",
+    "tone": "human"
+   },
+   {
+    "action": "call",
+    "from": "analyst",
+    "to": "tools",
+    "tone": "ok",
+    "returned": true
+   },
+   {
+    "action": "submit_conclusion",
+    "from": "analyst",
+    "to": "reviewer",
+    "tone": "ok"
+   },
+   {
+    "action": "accept_conclusion",
+    "from": "reviewer",
+    "to": "writer",
+    "tone": "ok"
+   },
+   {
+    "action": "write",
+    "from": "writer",
+    "to": "writer",
+    "tone": "ok"
+   },
+   {
+    "action": "answer",
+    "from": "writer",
+    "to": "user",
+    "tone": "ok"
+   }
   ]
  },
  {
@@ -222,6 +313,83 @@
     "diff_b": 10,
     "u": 0.18,
     "verdict": "flip"
+   }
+  ],
+  "caught": [],
+  "arrows": [
+   {
+    "action": "search",
+    "from": "retriever",
+    "to": "crag",
+    "tone": "ok"
+   },
+   {
+    "action": "deliver",
+    "from": "crag",
+    "to": "analyst",
+    "tone": "ok"
+   },
+   {
+    "action": "call",
+    "from": "analyst",
+    "to": "tools",
+    "tone": "ok",
+    "returned": true
+   },
+   {
+    "action": "submit_candidates",
+    "from": "analyst",
+    "to": "reviewer",
+    "tone": "ok"
+   },
+   {
+    "action": "accept_candidates",
+    "from": "reviewer",
+    "to": "user",
+    "tone": "ok"
+   },
+   {
+    "action": "wait",
+    "from": "user",
+    "to": "user",
+    "tone": "human"
+   },
+   {
+    "action": "reply",
+    "from": "user",
+    "to": "analyst",
+    "tone": "human"
+   },
+   {
+    "action": "call",
+    "from": "analyst",
+    "to": "tools",
+    "tone": "ok",
+    "returned": true
+   },
+   {
+    "action": "submit_conclusion",
+    "from": "analyst",
+    "to": "reviewer",
+    "tone": "ok"
+   },
+   {
+    "action": "accept_conclusion",
+    "from": "reviewer",
+    "to": "writer",
+    "tone": "ok"
+   },
+   {
+    "action": "write",
+    "from": "writer",
+    "to": "writer",
+    "tone": "ok"
+   },
+   {
+    "action": "answer",
+    "from": "writer",
+    "to": "user",
+    "tone": "ok"
    }
   ]
  }
