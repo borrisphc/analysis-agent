@@ -1,0 +1,11 @@
+# Core packages shared by the HTTP and MCP shells.
+# pandas stays on 2.x: pandas 3 returns read-only arrays from to_numpy(), which breaks domain/rules.py.
+pandas>=2.3,<3
+numpy>=2.1,<3
+langgraph>=1.2,<2
+anthropic>=1.0,<2
+openai>=3.3,<4
+# Embeddings for the knowledge base (ONNX MiniLM, runs on CPU, no torch).
+fastembed>=0.7,<1
+# Vector index.
+faiss-cpu>=1.15,<2

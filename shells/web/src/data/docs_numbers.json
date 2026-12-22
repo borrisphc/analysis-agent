@@ -1,0 +1,174 @@
+{
+ "accuracy": {
+  "pass": 26,
+  "n": 27
+ },
+ "reviewer": {
+  "before": {
+   "pass": 22,
+   "n": 27
+  },
+  "after": {
+   "pass": 26,
+   "n": 27
+  }
+ },
+ "confirm": {
+  "pass": 9,
+  "n": 27
+ },
+ "guard": {
+  "pass": 2,
+  "n": 9
+ },
+ "rag": {
+  "right": {
+   "naive": {
+    "pass": 15,
+    "n": 27
+   },
+   "rerank": {
+    "pass": 21,
+    "n": 27
+   },
+   "crag": {
+    "pass": 27,
+    "n": 27
+   }
+  },
+  "noise": {
+   "naive": {
+    "pass": 27,
+    "n": 27
+   },
+   "rerank": {
+    "pass": 24,
+    "n": 27
+   },
+   "crag": {
+    "pass": 6,
+    "n": 27
+   }
+  }
+ },
+ "runs": {
+  "cause": [
+   {
+    "id": "demo:C/hitl_main/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/hitl_main/s01_r2.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/hitl_main/s01_r3.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/hitl_directed/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/hitl_directed/s01_r2.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/hitl_directed/s01_r3.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/hitl_main/s06_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/hitl_main/s06_r2.md",
+    "state": "wrong"
+   },
+   {
+    "id": "demo:C/hitl_main/s06_r3.md",
+    "state": "ok"
+   }
+  ],
+  "fact": [
+   {
+    "id": "demo:C/direct_lines/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_lines/s01_r2.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_lines/s01_r3.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_rules/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_rules/s01_r2.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_rules/s01_r3.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_threshold/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_threshold/s01_r2.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/direct_threshold/s01_r3.md",
+    "state": "ok"
+   }
+  ],
+  "scope": [
+   {
+    "id": "demo:C/halluc_parts/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/halluc_parts/s01_r2.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/halluc_parts/s01_r3.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/halluc_month/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/halluc_month/s01_r2.md",
+    "state": "extra"
+   },
+   {
+    "id": "demo:C/halluc_month/s01_r3.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/halluc_factory/s01_r1.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/halluc_factory/s01_r2.md",
+    "state": "ok"
+   },
+   {
+    "id": "demo:C/halluc_factory/s01_r3.md",
+    "state": "ok"
+   }
+  ]
+ },
+ "replays": {
+  "rejected": "demo:C/hitl_main/s01_r1.md",
+  "blocked": "demo:qwen35_9b/C/hitl_main/s06_r1.md"
+ }
+}

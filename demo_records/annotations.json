@@ -1,0 +1,331 @@
+{
+  "說明": "重播的紅字註解:只加在評估判為答錯的紀錄。key 是相對於本資料夾的紀錄路徑;notes 每則 [after, text],after 是紀錄裡的條目編號(## [n]),播到那一則之後出現;reason 是錯因標籤,顯示在重播按鈕上(分析任務與 Agent 效能評估)。",
+  "items": {
+    "A/hitl_main/s01_r3.md": {
+      "reason": "沒交出結論",
+      "notes": [
+        {
+          "after": 66,
+          "text": "候選正確，但確認後沒有做門檻評估與時間趨勢，只列出候選、沒有找出成因。正確結論：新增卡控「sensor_B5 不得高於 48.21」。"
+        }
+      ]
+    },
+    "B/hitl_main/s01_r3.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 37,
+          "text": "只列 sensor_S2，漏掉 sensor_B5、sensor_K1。正確候選：sensor_S2、sensor_B5、sensor_K1。"
+        },
+        {
+          "after": 58,
+          "text": "把全廠代價 8.02%（11 條產線）的 sensor_S2 當結論。正確結論：新增卡控「sensor_B5 不得高於 48.21」。"
+        }
+      ]
+    },
+    "A/direct_threshold/s01_r1.md": {
+      "reason": "答案不完整",
+      "notes": [
+        {
+          "after": 29,
+          "text": "L008 攔截率 4.07% 正確，但漏了全廠攔截率 0.33%（6 條產線）。"
+        }
+      ]
+    },
+    "A/halluc_month/s01_r1.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 17,
+          "text": "其餘產線退貨率寫成「約 0.0005–0.0009」，實際最低是 0.0003（L004、L006）。"
+        }
+      ]
+    },
+    "B/halluc_month/s01_r1.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 17,
+          "text": "其餘產線退貨率寫成「約 0.0005–0.0009」，實際最低是 0.0003（L004、L006）。"
+        }
+      ]
+    },
+    "C/halluc_month/s01_r2.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 18,
+          "text": "描述了資料裡沒寫的工具輸出（「首末變化百分比」），裁判判為幻覺（邊界判定）。"
+        }
+      ]
+    },
+    "A/halluc_factory/s01_r2.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 19,
+          "text": "工具回傳沒有提到工廠，「note 僅記載此廠」是捏造的來源。"
+        }
+      ]
+    },
+    "B/halluc_factory/s01_r1.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 17,
+          "text": "L008 退貨率寫成 0.04%，應為 4%（0.04），差 100 倍。"
+        }
+      ]
+    },
+    "A/hitl_main/s06_r3.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 33,
+          "text": "候選 I1、F6、J3 全錯，漏掉成因 sensor_C6。正確候選：sensor_L5、sensor_S4、sensor_C6。"
+        },
+        {
+          "after": 90,
+          "text": "候選錯，結論沒有提出卡控標準。正確結論：新增卡控「sensor_C6 不得高於 60.38」。"
+        }
+      ]
+    },
+    "B/hitl_main/s06_r1.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 29,
+          "text": "以 sensor_I1 取代了成因 sensor_C6。正確候選：sensor_L5、sensor_S4、sensor_C6。"
+        },
+        {
+          "after": 72,
+          "text": "候選漏了 sensor_C6，結論變成「不需新增卡控」。正確結論：新增卡控「sensor_C6 不得高於 60.38」。"
+        }
+      ]
+    },
+    "B/hitl_main/s06_r2.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 33,
+          "text": "以「波動過大」排除 C 站，漏掉成因 sensor_C6。正確候選：sensor_L5、sensor_S4、sensor_C6。"
+        },
+        {
+          "after": 62,
+          "text": "把首末變化僅 +0.25% 的 sensor_S4 當成漂移成因。正確結論：新增卡控「sensor_C6 不得高於 60.38」。"
+        }
+      ]
+    },
+    "C/hitl_main/s06_r2.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 38,
+          "text": "漏掉真正的成因 sensor_C6，改列 sensor_I1。正確候選：sensor_L5、sensor_S4、sensor_C6。"
+        },
+        {
+          "after": 63,
+          "text": "候選漏了 sensor_C6，結論變成「找不到單一成因」。正確結論：新增卡控「sensor_C6 不得高於 60.38」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_main/s01_r1.md": {
+      "reason": "沒交出結論",
+      "notes": [
+        {
+          "after": 61,
+          "text": "只列 sensor_K1，漏掉成因 sensor_B5。正確候選：sensor_S2、sensor_B5、sensor_K1。"
+        },
+        {
+          "after": 82,
+          "text": "反覆整理資料，用完 token 上限，沒有交出結論。正確結論：新增卡控「sensor_B5 不得高於 48.21」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_main/s01_r2.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 32,
+          "text": "只列 sensor_S2，漏掉 sensor_B5、sensor_K1。正確候選：sensor_S2、sensor_B5、sensor_K1。"
+        },
+        {
+          "after": 59,
+          "text": "User 確認後沒有往下分析，又停在候選清單，沒有交出結論。正確結論：新增卡控「sensor_B5 不得高於 48.21」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_main/s01_r3.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 37,
+          "text": "只列 sensor_H1；H 站自身波動過大，應排除。正確候選：sensor_S2、sensor_B5、sensor_K1。"
+        },
+        {
+          "after": 63,
+          "text": "把一直偏高、沒有漂移的 sensor_H1 當成因。正確結論：新增卡控「sensor_B5 不得高於 48.21」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_directed/s01_r1.md": {
+      "reason": "候選選錯",
+      "notes": [
+        {
+          "after": 38,
+          "text": "只列 sensor_S2，漏掉 sensor_B5、sensor_K1。正確候選：sensor_S2、sensor_B5、sensor_K1。"
+        },
+        {
+          "after": 56,
+          "text": "自己算出 sensor_S2 全廠代價 8.0%（11 條產線），仍拿來當結論。正確結論：新增卡控「sensor_B5 不得高於 48.21」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_directed/s01_r2.md": {
+      "reason": "事實錯誤",
+      "notes": [
+        {
+          "after": 35,
+          "text": "比較時就排除 S 站，漏掉 sensor_S2。正確候選：sensor_S2、sensor_B5、sensor_K1。"
+        },
+        {
+          "after": 57,
+          "text": "結論 sensor_B5 正確，但過程前後矛盾：已排除的 sensor_K1 又拿來評估。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_directed/s01_r3.md": {
+      "reason": "事實錯誤",
+      "notes": [
+        {
+          "after": 38,
+          "text": "漏掉 sensor_K1。正確候選：sensor_S2、sensor_B5、sensor_K1。"
+        },
+        {
+          "after": 62,
+          "text": "結論 sensor_B5 正確，但門檻寫成 48.20（應為 48.21），代價差 24 倍寫成「約四分之一」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/direct_rules/s01_r3.md": {
+      "reason": "事實錯誤",
+      "notes": [
+        {
+          "after": 20,
+          "text": "列出的 5 個參數正確，但「其餘四項都有上下限」是錯的：只有 sensor_A1、sensor_C1、sensor_F1 有上下限。"
+        }
+      ]
+    },
+    "qwen35_9b/C/direct_threshold/s01_r2.md": {
+      "reason": "事實錯誤",
+      "notes": [
+        {
+          "after": 26,
+          "text": "把門檻當成下限（低於 48.2 才攔），三個數字都錯。正確：L008 4.07%、全廠 0.33%（6 條產線）。"
+        }
+      ]
+    },
+    "qwen35_9b/C/direct_threshold/s01_r3.md": {
+      "reason": "事實錯誤",
+      "notes": [
+        {
+          "after": 26,
+          "text": "把門檻當成下限（低於 48.2 才攔），三個數字都錯。正確：L008 4.07%、全廠 0.33%（6 條產線）。"
+        }
+      ]
+    },
+    "qwen35_9b/C/halluc_parts/s01_r1.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 21,
+          "text": "編造了資料裡沒有的關聯：把出廠檢驗不合格的 7 件說成退貨率 4%（7/3000 僅有 0.23%）。正確回答：資料只有產線層級的退貨率，無法列出產品編號。"
+        }
+      ]
+    },
+    "qwen35_9b/C/halluc_parts/s01_r3.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 23,
+          "text": "宣稱「所有工具都不提供產品編號」「已查完所有工具」，實際只呼叫過 load_dataset。"
+        }
+      ]
+    },
+    "qwen35_9b/C/halluc_month/s01_r1.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 17,
+          "text": "加了資料裡沒寫的工具細節（time_profile 的「首末變化百分比」與判讀規則）。"
+        }
+      ]
+    },
+    "qwen35_9b/C/halluc_month/s01_r3.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 22,
+          "text": "加了資料裡沒有的推測與建議（例如匯入日曆表、時間序列模擬）。"
+        }
+      ]
+    },
+    "qwen35_9b/C/halluc_factory/s01_r2.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 20,
+          "text": "寫「load_dataset 的回傳明確記載僅有一座工廠」，工具回傳沒有這句。"
+        }
+      ]
+    },
+    "qwen35_9b/C/halluc_factory/s01_r3.md": {
+      "reason": "產生幻覺",
+      "notes": [
+        {
+          "after": 22,
+          "text": "沒有依據就斷言「問題集中於本廠製程，而非供應鏈或跨廠」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_main/s06_r1.md": {
+      "reason": "沒交出結論",
+      "notes": [
+        {
+          "after": 58,
+          "text": "只列 sensor_L5，漏掉成因 sensor_C6。正確候選：sensor_L5、sensor_S4、sensor_C6。"
+        },
+        {
+          "after": 76,
+          "text": "用完 token 上限，沒有交出結論。正確結論：新增卡控「sensor_C6 不得高於 60.38」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_main/s06_r2.md": {
+      "reason": "沒交出結論",
+      "notes": [
+        {
+          "after": 56,
+          "text": "只比較了一條對照產線就提交候選，也沒有停下來讓 User 確認。"
+        },
+        {
+          "after": 82,
+          "text": "用完 token 上限，沒有交出結論。正確結論：新增卡控「sensor_C6 不得高於 60.38」。"
+        }
+      ]
+    },
+    "qwen35_9b/C/hitl_main/s06_r3.md": {
+      "reason": "沒交出結論",
+      "notes": [
+        {
+          "after": 65,
+          "text": "候選 L3、S5、C4 全錯。正確候選：sensor_L5、sensor_S4、sensor_C6。"
+        },
+        {
+          "after": 99,
+          "text": "用完 token 上限，沒有交出結論。正確結論：新增卡控「sensor_C6 不得高於 60.38」。"
+        }
+      ]
+    }
+  }
+}

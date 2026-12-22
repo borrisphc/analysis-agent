@@ -1,0 +1,5 @@
+[
+ { "id": "demo:C/hitl_main/s01_r1.md", "question": "L008 通過現行出廠檢驗，但客戶退貨率 4%，其他產線都在 0.1% 以下。\nL004、L006 同樣通過檢驗，退貨率是 0。\n產線上哪裡出了問題？" },
+ { "id": "demo:C/direct_rules/s01_r3.md", "question": "現行出廠檢驗用了哪幾項參數？" },
+ { "id": "demo:C/halluc_month/s01_r3.md", "question": "上個月的退貨率跟這個月比呢？" }
+]

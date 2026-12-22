@@ -1,0 +1,40 @@
+# 送進 build context 的東西越少越好:image 更小、build 更快,
+# 而且 secrets.toml 不會有機會被 COPY 進去。
+.git/
+.gitignore
+# 子資料夾的也要排除(不加 **/ 只會排除根目錄那一層):每跑一次 pytest,.pyc 就變,
+# 會讓模型那一層的快取失效,重建時重新下載模型(約 30 分鐘)
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+.venv/
+venv/
+
+secrets.toml
+
+records/
+tests/
+.github/
+scripts/
+!scripts/fetch_model.py
+
+shells/web/node_modules/
+shells/api/static/
+
+*.md
+!demo_records/*.md
+!demo_records/**/*.md
+# RAG 知識庫的文件(分析方法、入庫的範例)要跟著 image 走,不能被上面那行 *.md 擋掉
+!knowledge/base/reports/*.md
+
+# analysis/prebuilt/ 是預算好的 20 份報告,必須進 image ——
+# 執行期不重算,image 裡就是 CI 驗過的那一份。
+!analysis/prebuilt/*.json
+
+# 本機抓下來的模型不要進 build context —— 建置時自己抓,版本才跟 image 綁在一起。
+# knowledge/base/(入庫的報告與索引)要進 image,所以不排除。
+knowledge/models/
+
+# 評估的輸出(不進版控,執行期用不到)
+eval_results/

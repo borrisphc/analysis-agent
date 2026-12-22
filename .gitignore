@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.scratch/
+.pytest_cache/
+.venv/
+venv/
+
+# 金鑰不進版控
+secrets.toml
+
+# 分析產出。demo_records/ 是刻意要進版控的範例,不要一起排除。
+records/
+# 評估產出(scripts/eval_agent.py):要放進 demo 的紀錄挑出來複製到 demo_records/
+eval_results/
+
+# 前端建置產物。本機 npm run build 會落在這裡,讓 uvicorn 單獨跑就能出整個畫面;
+# 容器建置時會在 image 裡自己重建一份,所以這份不用留在版控裡。
+shells/api/static/
+shells/web/node_modules/
+
+# 向量模型的快取。241 MB,容器建置時自己抓,不進版控。
+# 本機第一次要用知識庫就跑 python -m scripts.fetch_model
+knowledge/models/
+
+# knowledge/base/(入庫的報告、分析方法與索引)刻意進版控:它要跟著專案與 image 走。
+

@@ -1,0 +1,5 @@
+# Development and tests.
+-r requirements-mcp.txt
+-r requirements-api.txt
+pytest>=9,<10
+httpx>=0.28,<1

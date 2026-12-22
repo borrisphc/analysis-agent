@@ -1,0 +1,116 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #fbfbfc;
+  --ink: #1c2024;
+  --ink-2: #5b636d;
+  --ink-3: #8c949e;
+  --line: #e2e5e9;
+  --line-2: #d0d5dc;
+  --accent: #2f6feb;
+  --accent-soft: #eaf1fe;
+  --ok: #1f7a4d;
+  --ok-soft: #e6f4ec;
+  --warn: #9a6210;
+  --warn-soft: #fdf2e0;
+  --bad: #b3321f;
+  --bad-soft: #fdecea;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+          "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ── 通用元件 ─────────────────────────────────────────────────── */
+
+.hint { color: var(--ink-3); font-size: 12.5px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field > label { font-size: 12px; color: var(--ink-2); }
+
+input[type="text"], input[type="password"], input[type="number"], select, textarea {
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  border-radius: 7px;
+  padding: 7px 9px;
+  min-width: 120px;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  border-radius: 7px;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { border-color: var(--ink-3); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #2560d4; }
+.btn.ghost { border-color: transparent; background: none; color: var(--accent); padding: 6px 8px; }
+.btn.small { padding: 4px 9px; font-size: 12.5px; }
+
+/* ── 表格 ─────────────────────────────────────────────────────── */
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--panel-2); text-align: left; font-weight: 600;
+  padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+tbody td { padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--panel-2); }
+code { font-family: var(--mono); font-size: 12.5px; }
+
+/* ── 提示與狀態 ───────────────────────────────────────────────── */
+
+.notice { border-radius: 8px; padding: 10px 12px; font-size: 13px; border: 1px solid; }
+.notice.warn { background: var(--warn-soft); border-color: #f0d9ac; color: var(--warn); }
+.notice.bad { background: var(--bad-soft); border-color: #f2c3bc; color: var(--bad); }
+.notice.ok { background: var(--ok-soft); border-color: #b6d8c5; color: var(--ok); }
+.notice + .notice { margin-top: 10px; }
+.notice .hint { display: block; margin-top: 4px; opacity: .85; }
+
+.empty { color: var(--ink-3); padding: 28px 0; text-align: center; }
+.spinner { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--line-2);
+  border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── 設定 ─────────────────────────────────────────────────────── */
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(20, 24, 30, .38);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 60px 20px; z-index: 50; overflow: auto;
+}
+.modal {
+  width: min(520px, 100%); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+  box-shadow: 0 18px 50px rgba(20, 24, 30, .18);
+}
+.modal h2 { margin: 0 0 4px; font-size: 16px; }
+.modal .hint { margin: 0 0 16px; color: var(--ink-3); font-size: 12.5px; }
+.modal .field { margin-bottom: 12px; }
+.modal .field input, .modal .field select { width: 100%; }
+.modal footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }

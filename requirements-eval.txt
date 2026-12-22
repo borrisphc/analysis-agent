@@ -1,0 +1,7 @@
+# Evaluation with openevals. Runs locally only; not installed in the Docker image.
+# Pinned so that installing it does not upgrade langgraph, langchain-core, langsmith or openai.
+-r requirements.txt
+openevals==0.2.0
+langchain==1.4.1
+langchain-openai==1.6.0
+tiktoken==0.14.0

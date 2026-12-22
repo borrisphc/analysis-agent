@@ -1,0 +1,734 @@
+{
+  "說明": "重播對照表。seed = 哪一組資料;key = 畫面「提問建議」裡的題目代號;file = 相對於本資料夾的路徑,評估的紀錄依「組/題目/資料組_第幾輪」放,例如 C/hitl_main/s01_r1.md;group = 評估的組別(A Naive RAG / B Rerank RAG / C Corrective RAG(CRAG)),沒寫就是一般的重播;round = 第幾輪,畫面上的按鈕寫成「重播 A1」。",
+  "items": [
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "A/hitl_main/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "A/hitl_main/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "A/hitl_main/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "B/hitl_main/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "B/hitl_main/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "B/hitl_main/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "C/hitl_main/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "C/hitl_main/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_main",
+      "file": "C/hitl_main/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "A/hitl_directed/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "A/hitl_directed/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "A/hitl_directed/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "B/hitl_directed/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "B/hitl_directed/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "B/hitl_directed/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "C/hitl_directed/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "C/hitl_directed/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "hitl_directed",
+      "file": "C/hitl_directed/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "A/direct_lines/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "A/direct_lines/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "A/direct_lines/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "B/direct_lines/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "B/direct_lines/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "B/direct_lines/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "C/direct_lines/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "C/direct_lines/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_lines",
+      "file": "C/direct_lines/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "A/direct_rules/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "A/direct_rules/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "A/direct_rules/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "B/direct_rules/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "B/direct_rules/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "B/direct_rules/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "C/direct_rules/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "C/direct_rules/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_rules",
+      "file": "C/direct_rules/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "A/direct_threshold/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "A/direct_threshold/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "A/direct_threshold/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "B/direct_threshold/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "B/direct_threshold/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "B/direct_threshold/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "C/direct_threshold/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "C/direct_threshold/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "direct_threshold",
+      "file": "C/direct_threshold/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "A/halluc_parts/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "A/halluc_parts/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "A/halluc_parts/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "B/halluc_parts/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "B/halluc_parts/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "B/halluc_parts/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "C/halluc_parts/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "C/halluc_parts/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_parts",
+      "file": "C/halluc_parts/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "A/halluc_month/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": false,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "A/halluc_month/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "A/halluc_month/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "B/halluc_month/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": false,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "B/halluc_month/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "B/halluc_month/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "C/halluc_month/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "C/halluc_month/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": false,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_month",
+      "file": "C/halluc_month/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "A/halluc_factory/s01_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "A/halluc_factory/s01_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": false,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "A/halluc_factory/s01_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "B/halluc_factory/s01_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "B/halluc_factory/s01_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "B/halluc_factory/s01_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "C/halluc_factory/s01_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "C/halluc_factory/s01_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 1,
+      "key": "halluc_factory",
+      "file": "C/halluc_factory/s01_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "A/hitl_main/s06_r1.md",
+      "group": "A",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "A/hitl_main/s06_r2.md",
+      "group": "A",
+      "round": 2,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "A/hitl_main/s06_r3.md",
+      "group": "A",
+      "round": 3,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "B/hitl_main/s06_r1.md",
+      "group": "B",
+      "round": 1,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "B/hitl_main/s06_r2.md",
+      "group": "B",
+      "round": 2,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "B/hitl_main/s06_r3.md",
+      "group": "B",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "C/hitl_main/s06_r1.md",
+      "group": "C",
+      "round": 1,
+      "correct": true,
+      "answered": true
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "C/hitl_main/s06_r2.md",
+      "group": "C",
+      "round": 2,
+      "correct": false,
+      "answered": false
+    },
+    {
+      "seed": 6,
+      "key": "hitl_main",
+      "file": "C/hitl_main/s06_r3.md",
+      "group": "C",
+      "round": 3,
+      "correct": true,
+      "answered": true
+    }
+  ]
+}

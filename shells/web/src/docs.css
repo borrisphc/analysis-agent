@@ -1,0 +1,181 @@
+/* 技術說明。所有規則都在 .dc 底下。顏色沿用主頁與即時分析:藍=正常,橘=退回或排除,深色=輪到人。 */
+.dc {
+  --good: #1F6FD1; --soft: #E8F0FB; --no: #C24A0E; --no-fill: #E8641E; --dim: #5F6977;
+  --rule: #D0D5DD; --dark: #1F2937; --mute: #9AA5B4; --pale: #F2F4F7;
+  min-height: 100%; background: #fff; color: var(--dark);
+  font: 16px/1.55 Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+.dc * { min-width: 0; }
+.dc h1, .dc h2, .dc h3, .dc p, .dc ul { margin: 0; }
+.dc ul { padding: 0; list-style: none; }
+.dc button { font: inherit; color: inherit; cursor: pointer; }
+.dc :focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.dc-icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dc-part { display: inline-block; text-wrap: balance; }
+.dc-ok { color: var(--good); }
+.dc-no { color: var(--no); }
+
+.dc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; min-height: 40px; padding: 0 28px; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.dc-top a { color: var(--dim); text-decoration: none; }
+.dc-top a:hover { text-decoration: underline; }
+.dc-top a.dc-brand { margin-right: auto; color: var(--dark); font-weight: 700; font-size: 16px; }
+.dc-top a[aria-current] { color: var(--good); font-weight: 700; }
+.dc-top button { padding: 1px 10px; border: 1px solid var(--rule); border-radius: 5px; background: none; white-space: nowrap; }
+.dc main { max-width: 1296px; margin: 0 auto; padding: 0 28px 30px; }
+
+/* ── 第一屏:樹狀圖 ─────────────────────────────────────── */
+.dc-tree { display: grid; grid-template-columns: minmax(0, .66fr) 80px minmax(0, 1.6fr); align-items: center; padding: 30px 0 28px; }
+.dc-tree h1 { padding: 26px; border-radius: 8px; background: var(--good); color: #fff; font-size: 25px; line-height: 1.45; text-wrap: pretty; }
+.dc-tree > svg { width: 100%; height: 100%; }
+.dc-tree > svg path { fill: none; stroke: var(--good); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.dc-tree > div { display: grid; gap: 11px; }
+.dc-tree > div > * { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 74px; padding: 10px 22px; border: 1.5px solid var(--rule); border-radius: 7px; background: #fff; text-align: left; line-height: 1.4; }
+.dc-tree button:hover { border-color: var(--good); background: var(--soft); }
+.dc-tree .dc-icon { width: 28px; height: 28px; color: var(--good); }
+.dc-tree b { display: block; font-size: 18px; }
+.dc-tree small { display: block; font-size: 15px; color: var(--dim); }
+.dc-tree em { font-style: normal; font-weight: 700; font-size: 27px; color: var(--good); white-space: nowrap; }
+
+/* ── 第二屏:左邊示意流程,右邊說明 ─────────────────────── */
+.dc-hint { padding: 8px 0; color: var(--dim); }
+.dc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: 18px; align-items: start; }
+/* 各項說明高度不同:先留最高那一項的位置,自動換的時候頁面長度才不會變 */
+.dc-split { min-height: 652px; }
+.dc-split:lang(en) { min-height: 692px; }
+.dc-flow, .dc-detail { border: 1.5px solid var(--rule); border-radius: 6px; }
+.dc-flow { position: sticky; top: 10px; overflow: hidden; }
+.dc-lanes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--pale); border-bottom: 1px solid var(--rule); font-size: 15px; font-weight: 700; color: var(--dim); }
+.dc-lanes span { display: flex; flex-direction: column; align-items: center; padding: 7px 2px; line-height: 1.35; transition: background .25s, color .25s; }
+.dc-lanes .dc-icon { width: 22px; height: 22px; }
+.dc-lanes .on { background: var(--good); color: #fff; }
+.dc-lanes .on.no { background: var(--no-fill); }
+.dc-lanes .on.human { background: var(--dark); }
+.dc-rows {
+  --l: linear-gradient(#DDE2E9, #DDE2E9);
+  background:
+    var(--l) 7.143% 0 / 1.25px 100% no-repeat, var(--l) 21.429% 0 / 1.25px 100% no-repeat, var(--l) 35.714% 0 / 1.25px 100% no-repeat,
+    var(--l) 50% 0 / 1.25px 100% no-repeat, var(--l) 64.286% 0 / 1.25px 100% no-repeat, var(--l) 78.571% 0 / 1.25px 100% no-repeat,
+    var(--l) 92.857% 0 / 1.25px 100% no-repeat;
+}
+.dc .dc-rows button { --edge: var(--good); position: relative; display: block; width: 100%; height: 61px; padding: 0; border: 0; background: none; color: var(--good); transition: background .2s; }
+.dc .dc-rows .no { --edge: var(--no-fill); color: var(--no); }
+.dc .dc-rows .human { --edge: var(--dark); color: var(--dark); }
+.dc .dc-rows button:hover { background: rgba(31, 111, 209, .05); }
+.dc .dc-rows button.sel { background: rgba(31, 111, 209, .12); }
+.dc .dc-rows button.no.sel { background: rgba(232, 100, 30, .13); }
+.dc .dc-rows button.human.sel { background: rgba(31, 41, 55, .1); }
+.dc-rows i { position: absolute; bottom: 11px; border-top: 3px solid var(--edge); }
+.dc-rows i::after, .dc-rows i.both::before { content: ""; position: absolute; top: -7px; width: 10px; height: 10px; border: solid var(--edge); border-width: 3px 3px 0 0; box-sizing: border-box; }
+.dc-rows i.right::after { right: 1px; transform: rotate(45deg); }
+.dc-rows i.left::after, .dc-rows i.both::before { left: 1px; transform: rotate(-135deg); }
+.dc-rows span { position: absolute; top: 13px; transform: translateX(-50%); padding: 0 7px; border-radius: 3px; background: #fff; font-weight: 700; line-height: 22px; white-space: nowrap; }
+.dc-rows span::after { content: "▸"; margin-left: 5px; font-size: .8em; }
+.dc-rows .self span { top: 17px; border: 2px solid; }
+
+.dc-detail { display: grid; gap: 14px; align-content: start; min-height: 609px; padding: 20px 22px; animation: dc-in .3s; }
+@keyframes dc-in { from { opacity: 0; transform: translateX(8px); } }
+.dc-detail h2 { font-size: 24px; line-height: 1.35; }
+.dc-detail p, .dc-detail li { text-wrap: pretty; }
+.dc-fact { font-size: 19px; line-height: 1.6; }
+.dc-num { font-size: 30px; line-height: 1; color: var(--good); }
+.dc-part-of h3 { margin-bottom: 2px; font-size: 16px; color: var(--good); }
+.dc-two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px 20px; }
+.dc .dc-detail ul { padding-left: 1.1em; list-style: disc; }
+.dc-part-of li b { margin-right: 10px; }
+.dc-tagged { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.dc-tag { flex: none; margin-top: 4px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 3px; font-size: 14px; font-weight: 400; color: var(--dim); }
+.dc .dc-go { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 8px 18px; border: 0; border-radius: 6px; background: var(--good); color: #fff; font-weight: 700; }
+.dc-go svg { width: 18px; height: 18px; fill: currentColor; }
+
+.dc .dc-modes { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 16px; }
+.dc .dc-modes th, .dc .dc-modes td { position: static; padding: 6px 10px; border: 1px solid var(--rule); background: none; text-align: center; white-space: normal; }
+.dc .dc-modes thead :is(th, td) { background: var(--pale); }
+.dc .dc-modes tbody th { text-align: left; }
+.dc .dc-modes tbody td { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dc .dc-modes .on { background: var(--soft); color: var(--good); }
+
+.dc-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dc-rules > div { display: flex; flex-direction: column; padding: 12px 16px 13px; border: 1.5px solid var(--rule); border-radius: 6px; }
+.dc-rules h3 { font-size: 17px; line-height: 1.4; }
+.dc-rules p { font-weight: 700; line-height: 1.45; }
+.dc-rules code { margin-top: 2px; font: 14px Consolas, monospace; color: var(--dim); }
+.dc-rules svg { display: block; width: 100%; margin: auto 0; padding: 6px 0; }
+.dc-rules svg path, .dc-rules svg line { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+.dc-rules .good { stroke: var(--mute); } .dc-rules .problem { stroke: var(--dark); } .dc-rules path.cause { stroke: var(--good); }
+.dc-rules svg .axis { stroke: var(--rule); stroke-width: 1.5; }
+.dc-rules circle { fill: var(--dark); } .dc-rules .hit { fill: var(--no-fill); }
+.dc-rules text { font: 13px Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif; fill: var(--dim); text-anchor: middle; }
+.dc-rules text.main { fill: var(--dark); font-weight: 700; } .dc-rules text.cause { fill: var(--good); font-weight: 700; } .dc-rules text.end { text-anchor: end; } .dc-rules text.start { text-anchor: start; }
+
+.dc-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dc-blocks > div { padding: 12px 16px; border-radius: 6px; background: var(--pale); }
+.dc-blocks .wide { grid-column: 1 / -1; }
+.dc-blocks h3 { margin-bottom: 3px; font-size: 16px; color: var(--good); }
+.dc-blocks li + li { margin-top: 3px; }
+.dc-blocks li b { margin-right: 12px; }
+
+.dc-types { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 34px; justify-content: start; }
+.dc-types h3 { margin-bottom: 8px; font-size: 16px; }
+.dc-dots { display: grid; grid-template-columns: repeat(3, 38px); gap: 10px; }
+.dc .dc-dot { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--good); color: #fff; transition: transform .15s; }
+.dc-dot:hover { transform: scale(1.14); }
+.dc-dot svg { width: 17px; height: 17px; fill: currentColor; }
+.dc .dc-dot.wrong { background: var(--no-fill); }
+.dc-dot.extra { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--no-fill); }
+.dc-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--dim); }
+.dc-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 7px; border-radius: 50%; background: var(--good); vertical-align: -2px; }
+.dc-legend .wrong { background: var(--no-fill); }
+.dc-legend .extra { margin: 0 11px 0 4px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--no-fill); }
+
+/* 英文比較長:流程的標籤與樹狀圖字級小一號 */
+.dc:lang(en) .dc-rows span { padding: 0 4px; font-size: 14.5px; }
+.dc:lang(en) .dc-tree h1 { font-size: 24px; }
+.dc:lang(en) .dc-detail h2 { font-size: 22px; }
+.dc:lang(en) .dc-fact { font-size: 16px; }
+.dc:lang(en) .dc-num { font-size: 25px; }
+.dc:lang(en) .dc-detail { gap: 11px; font-size: 14.5px; line-height: 1.45; }
+.dc:lang(en) .dc-modes thead td { width: 40%; }
+.dc:lang(en) .dc-modes { font-size: 14.5px; }
+
+@media (max-width: 1180px) {
+  .dc-split, .dc-split:lang(en) { min-height: 840px; }
+  .dc-types { gap: 10px 20px; }
+  .dc-types h3 { font-size: 15px; }
+  .dc-dots { grid-template-columns: repeat(3, 32px); gap: 9px; }
+  .dc .dc-dot { width: 32px; height: 32px; }
+  .dc:lang(en) .dc-rows span { font-size: 13px; }
+  .dc:lang(en) .dc-rows button:first-child span { left: 4px !important; transform: none; }
+}
+@media (max-width: 1020px) {
+  .dc-tree, .dc-split { grid-template-columns: minmax(0, 1fr); }
+  .dc-tree { gap: 16px; }
+  .dc-tree > svg { display: none; }
+  .dc-flow { position: static; }
+  .dc-split, .dc-split:lang(en) { min-height: 0; }
+  .dc-detail { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .dc-top { padding: 5px 14px; gap: 4px 14px; font-size: 14px; }
+  .dc main { padding: 0 14px 24px; }
+  .dc-tree h1, .dc:lang(en) .dc-tree h1 { padding: 18px; font-size: 21px; }
+  .dc-tree > div > * { grid-template-columns: 26px minmax(0, 1fr); padding: 10px 14px; }
+  .dc-tree em { grid-column: 2; font-size: 22px; }
+  .dc-tree em:empty { display: none; }
+  .dc-lanes { font-size: 10.5px; }
+  .dc-rows span, .dc:lang(en) .dc-rows span { padding: 0 2px; font-size: 12px; }
+  .dc:lang(en) .dc-rows button:first-child span { left: 2px !important; transform: none; }
+  .dc-rows .self span { right: 3px !important; }
+  .dc-detail { padding: 16px; }
+  .dc-detail h2, .dc:lang(en) .dc-detail h2 { font-size: 20px; }
+  .dc-rules, .dc-blocks, .dc-two { grid-template-columns: minmax(0, 1fr); }
+  .dc-types { gap: 16px 18px; }
+  .dc-types h3 { font-size: 13px; }
+  .dc-dots { grid-template-columns: repeat(3, 28px); gap: 7px; }
+  .dc .dc-dot { width: 28px; height: 28px; }
+  .dc .dc-modes th, .dc .dc-modes td { padding: 8px 4px; }
+  .dc .dc-modes thead :is(th, td), .dc .dc-modes tbody th { font-size: 13px; overflow-wrap: anywhere; }
+  .dc .dc-modes tbody td { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc *, .dc *::after { transition: none !important; animation: none !important; }
+}
